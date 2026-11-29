@@ -77,6 +77,7 @@ button:hover{border-color:var(--acc)}
 .cert .box{width:auto;margin:24px 0 0;border:1px solid #1d3557;padding:8px 16px 12px;font-size:13.5px}
 .cert .box h4{margin:0 0 30px;font-size:15px;font-weight:600;color:#1d3557}
 .cert .two{gap:30px}.cert .box .two span{flex:1;border-top:1px solid #6b7686;padding-top:4px;text-align:center}
+.dm{font-size:12px;min-height:18px;margin-top:3px;color:var(--mute)}.dm.ok{color:#1b7a3d}.dm.bad{color:var(--warn)}.dsel{display:grid;grid-template-columns:1fr 1.7fr 1.2fr;gap:6px}.dsel input{text-align:center;padding:9px 6px}
 @media(max-width:980px){.app{grid-template-columns:1fr;padding:12px}.stage{position:static}}
 #printArea{display:none}
 @media print{@page{size:A4;margin:0}body{background:#fff}.app{display:none}#printArea{display:block}.cert{box-shadow:none}.cert .lh.blank{border:0;color:transparent}}
@@ -91,7 +92,7 @@ button:hover{border-color:var(--acc)}
   <div><label>نوع الدراسة</label><div class="seg" id="sseg"><button data-s="reg" class="on">نظامي</button><button data-s="sp">برنامج خاص</button></div></div><div><label>الطالب</label><div class="seg" id="oseg"><button data-o="eg" class="on">مصري</button><button data-o="fw">وافد</button></div></div><div class="full"><label>الاسم بالإنجليزي</label><input id="name" dir="ltr" placeholder="MOHAMED KHALED ABO ELHASAN"></div>
   <div class="full"><label id="nl">الرقم القومي (بيملّا النوع وتاريخ الميلاد والمدينة والعنوان تلقائي)</label><input id="nid" dir="ltr" maxlength="20"></div>
   <div><label>النوع</label><div class="seg" id="gseg"><button data-g="auto" class="on">تلقائي</button><button data-g="m">ذكر</button><button data-g="f">أنثى</button></div></div>
-  <div><label>تاريخ الميلاد</label><input id="dob" type="date"></div>
+  <div class="full"><label>تاريخ الميلاد</label><input id="dob" type="date"></div>
   <div><label>المدينة</label><input id="city" dir="ltr"></div>
   <div><label>الجنسية</label><input id="nat" dir="ltr"></div>
   <div class="full"><label>العنوان</label><input id="addr" dir="ltr"></div>
@@ -105,8 +106,9 @@ button:hover{border-color:var(--acc)}
   <div><label>الدرجة العظمى</label><input id="max" type="number" min="1"></div>
   <div class="full calc" id="calc"></div>
   <div class="full"><label>التقدير</label><select id="grade"><option value="auto">تلقائي حسب اللائحة</option><option>Excellent</option><option>Very Good</option><option>Good</option><option>Pass</option></select></div>
-  <div><label>اعتماد مجلس الكلية</label><input id="fc" type="date"></div>
-  <div><label>اعتماد مجلس الجامعة</label><input id="uc" type="date"></div>
+  <div class="full"><label>اعتماد مجلس الكلية</label><input id="fc" type="date"></div>
+  <div class="full"><label>اعتماد مجلس الجامعة</label><input id="uc" type="date"></div>
+  <p class="hint full" style="margin:0">اكتب <b>اليوم ثم الشهر ثم السنة</b> بالأرقام (المؤشر بينتقل لوحده للخانة اللي بعدها)، أو اضغط على الخانة واختار من القائمة. الشهر ممكن تكتبه رقم (8) أو اسمه (أغسطس). تحت الخانات بيظهر التاريخ مكتوب بالعربي للتأكيد، وكل التواريخ دي بتتحفظ للمرة الجاية.</p>
  </div></div>
 
  <div class="panel"><h2>خيارات الطباعة</h2>
@@ -138,12 +140,17 @@ const PROGS=["Mechanical Ventilation","Medical Laboratories","Optics","Radiology
 const MON=["January","February","March","April","May","June","July","August","September","October","November","December"];
 const GOV={"01":"Cairo","02":"Alexandria","03":"Port Said","04":"Suez","11":"Damietta","12":"Dakahlia","13":"Sharqia","14":"Qalyubia","15":"Kafr El-Sheikh","16":"Gharbia","17":"Monufia","18":"Beheira","19":"Ismailia","21":"Giza","22":"Beni Suef","23":"Fayoum","24":"Minya","25":"Assiut","26":"Sohag","27":"Qena","28":"Aswan","29":"Luxor","31":"Red Sea","32":"New Valley","33":"Matrouh","34":"North Sinai","35":"South Sinai","88":""};
 const IDS=["name","nid","dob","city","nat","addr","prog","hours","mon","year","marks","max","grade","fc","uc"];
+const LK="certLastDates",LASTK=["mon","year","fc","uc"];
+function saveLast(){try{const o={};LASTK.forEach(k=>o[k]=$(k).value);localStorage.setItem(LK,JSON.stringify(o))}catch(e){}}
+function getLast(){try{return JSON.parse(localStorage.getItem(LK)||"null")}catch(e){return null}}
 let G="auto",ST="reg",OR="eg",cityTouched=true,saved=[],sel=new Set();
 const DEF={name:"MOHAMED KHALED ABO ELHASAN",nid:"30309252700817",dob:"2003-09-25",city:"Luxor",nat:"Egyptian",addr:"Luxor",prog:3,hours:130,mon:4,year:2025,marks:5469,max:6300,grade:"auto",fc:"2025-07-15",uc:"2025-07-31"};
 
 const AR=["تكنولوجيا التنفس الصناعي","تكنولوجيا المختبرات الطبية","تكنولوجيا البصريات","تكنولوجيا الأشعة والتصوير الطبي","تكنولوجيا الصحة العامة","تكنولوجيا الإدارة والمعلوماتية الصحية","تكنولوجيا الأجهزة الطبية الحيوية","تكنولوجيا صناعة تركيبات الأسنان","تكنولوجيا رسم المخ"];
 PROGS.forEach((p,i)=>$("prog").add(new Option(AR[i]+"  ←  Technology of "+p,i)));
-MON.forEach((m,i)=>$("mon").add(new Option(m,i)));
+const MAR=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+MON.forEach((m,i)=>$("mon").add(new Option(MAR[i]+" – "+m,i)));
+$("year").setAttribute("inputmode","numeric");
 
 function words(n){const a=["","ONE","TWO","THREE","FOUR","FIVE","SIX","SEVEN","EIGHT","NINE","TEN","ELEVEN","TWELVE","THIRTEEN","FOURTEEN","FIFTEEN","SIXTEEN","SEVENTEEN","EIGHTEEN","NINETEEN"],t=["","","TWENTY","THIRTY","FORTY","FIFTY","SIXTY","SEVENTY","EIGHTY","NINETY"];
  n=Math.floor(n);if(!n)return"ZERO";
@@ -201,16 +208,51 @@ function certOld(s){
  <div class="sig two" contenteditable style="margin-top:26px"><span>Vice Dean for Academic and Student Affairs</span><span>Dean</span></div>
  <div class="box"><h4 contenteditable>Travelling Abroad Authorization</h4><div class="two" contenteditable><span>Graduate Affairs<br>General Administration of Academic<br>and Student Affairs</span><span>General Director of General<br>Administration of Academic<br>and Student Affairs</span></div></div>`}
 
+const DT=["dob","fc","uc"];
+const isoOk=(d,m,y)=>{const t=new Date(y,m-1,d);return y>=1950&&y<=2100&&t.getFullYear()===y&&t.getMonth()===m-1&&t.getDate()===d};
+function monthOf(v){v=String(v||"").trim();if(!v)return 0;const d=normId(v);if(d)return+d>=1&&+d<=12?+d:0;
+ const l=v.toLowerCase(),h=MAR.map((n,i)=>n.startsWith(v)?i+1:0).filter(Boolean),e=l.length>=3?MON.map((n,i)=>n.toLowerCase().startsWith(l)?i+1:0).filter(Boolean):[];
+ const all=[...new Set([...h,...e])];return all.length===1?all[0]:0}
+function gv(id,k){const v=$(id+k).value;if(k==="mo")return monthOf(v);const d=normId(v);if(!d)return 0;if(k==="y")return d.length===4?+d:0;return+d}
+function dateMsg(id){const d=gv(id,"d"),m=gv(id,"mo"),y=gv(id,"y"),b=$(id+"m");let c="",x="";
+ const n=(d?1:0)+(m?1:0)+(y?1:0);
+ if(n&&n<3)x="كمّل: "+[!d&&"اليوم",!m&&"الشهر (رقم من 1 لـ 12)",!y&&"السنة (4 أرقام)"].filter(Boolean).join(" و ");
+ else if(n===3){if(!isoOk(d,m,y)){x="التاريخ ده مش صحيح — راجع اليوم والشهر والسنة";c="bad"}
+  else{x="✓ "+new Date(y,m-1,d).toLocaleDateString("ar-EG-u-nu-latn",{weekday:"long",day:"numeric",month:"long",year:"numeric"});c="ok"}}
+ if(id==="uc"&&c==="ok"&&$("fc").value&&$("uc").value<$("fc").value){x+=" — تنبيه: ده قبل تاريخ مجلس الكلية، اتأكد";c="bad"}
+ b.textContent=x;b.className="dm "+c}
+function syncDates(){DT.forEach(id=>{const v=$(id).value;
+ if(v){const[y,m,d]=v.split("-").map(Number);if(gv(id,"d")!==d)$(id+"d").value=d;if(gv(id,"mo")!==m)$(id+"mo").value=m;if(gv(id,"y")!==y)$(id+"y").value=y}
+ else{const d=gv(id,"d"),m=gv(id,"mo"),y=gv(id,"y");if(d&&m&&y&&isoOk(d,m,y))["d","mo","y"].forEach(k=>$(id+k).value="")}
+ dateMsg(id)})}
+DT.forEach(id=>{const h=$(id),w=document.createElement("div"),m=document.createElement("div"),cy=new Date().getFullYear();
+ h.hidden=true;w.className="dsel";m.id=id+"m";m.className="dm";
+ const hi=id==="dob"?cy-14:cy+1,lo=id==="dob"?1960:cy-8;
+ const L={d:Array.from({length:31},(_,i)=>[i+1,""]),mo:MAR.map((n,i)=>[i+1,n]),y:Array.from({length:hi-lo+1},(_,i)=>[hi-i,""])};
+ const mk=(k,ph,max)=>{const e=document.createElement("input"),dl=document.createElement("datalist");
+  e.id=id+k;e.placeholder=ph;e.maxLength=max;e.autocomplete="off";e.setAttribute("inputmode",k==="mo"?"text":"numeric");e.setAttribute("list",id+k+"dl");dl.id=id+k+"dl";
+  L[k].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;if(t)o.label=t;dl.append(o)});
+  e.oninput=()=>{if(k!=="mo"){const n=normId(e.value).slice(0,max);if(e.value!==n)e.value=n}
+   upd(id);const n=normId(e.value);
+   if(k==="d"&&(n.length===2||(n.length===1&&+n>3)))$(id+"mo").focus();
+   if(k==="mo"&&n&&(n.length===2||+n>1))$(id+"y").focus()};
+  e.onfocus=()=>e.select();w.append(e,dl)};
+ mk("d","يوم",2);mk("mo","شهر",10);mk("y","سنة",4);
+ h.before(w);h.after(m)});
+function upd(id){const d=gv(id,"d"),m=gv(id,"mo"),y=gv(id,"y"),h=$(id),iso=d&&m&&y&&isoOk(d,m,y)?y+"-"+pad(m)+"-"+pad(d):"";
+ if(h.value!==iso){h.value=iso;h.dispatchEvent(new Event("input",{bubbles:true}))}
+ dateMsg(id);if(id==="fc")dateMsg("uc")}
 function render(){
  const s=read(),pct=s.max?s.marks/s.max*100:0,gr=s.grade==="auto"?gradeOf(pct):s.grade,p=s.or==="fw"?null:parseID(s.nid);
  if($("ptr"))$("ptr").innerHTML=`<span style="font-size:12px;color:var(--mute)">الترجمة اللي هتظهر في الشهادة</span><br><b>${AR[s.prog]}${s.st==="sp"?" (برنامج خاص)":""}</b><span dir="ltr" style="display:block;text-align:left;font-family:'EB Garamond',serif;font-size:15px">Technology of ${PROGS[s.prog]} Program${s.st==="sp"?" (Special Program)":""}</span>`;
  $("calc").innerHTML=`النسبة: <b>${pct.toFixed(2)}%</b> · التقدير: <b>${gr}</b>${p?` · النوع من الرقم القومي: <b>${p.male?"ذكر":"أنثى"}</b>`:""}${!p&&s.or==="eg"&&s.nid?`<br><span style="color:var(--warn)">${normId(s.nid).length<14?"الرقم القومي ناقص ("+normId(s.nid).length+"/14)":"الرقم القومي غير صحيح — راجع الأرقام"}</span>`:""}${p&&!p.gov?`<br><span style="color:var(--warn)">كود المحافظة ${p.code} غير معروف — اكتب المدينة والعنوان يدوي</span>`:""}${p&&p.abroad?`<br><span style="color:var(--warn)">مولود بالخارج — اكتب المدينة والعنوان يدوي</span>`:""}${pct<60?' <span style="color:var(--warn)">(أقل من حد النجاح 60%)</span>':""}`;
- $("sheet").innerHTML=cert(s);fit()}
+ $("sheet").innerHTML=cert(s);fit();syncDates()}
 function fit(){const w=$("wrap").clientWidth,k=Math.min(1,w/794);$("scaler").style.transform=`scale(${k})`;$("wrap").style.height=1123*k+"px"}
 addEventListener("resize",fit);
 
 IDS.forEach(k=>$(k).addEventListener("input",()=>{
  if(k==="city")cityTouched=true;
+ if(LASTK.includes(k))saveLast();
  if(k==="nid"&&OR==="eg"){const n=normId($("nid").value).slice(0,14);if($("nid").value!==n)$("nid").value=n;applyID()}
  render()}));
 $("letter").onchange=$("showTtl").onchange=render;
@@ -229,7 +271,7 @@ $("list").onclick=e=>{const t=e.target;
  const it=t.closest(".item");if(it){write(saved[+it.dataset.i]);cityTouched=true;render();status("اتحمّل: "+saved[+it.dataset.i].name)}};
 function status(t){$("status").textContent=t;setTimeout(()=>$("status").textContent="المعاينة قابلة للتعديل",2500)}
 $("save").onclick=()=>{const s=read(),i=saved.findIndex(x=>s.nid&&x.nid===s.nid);i>=0?saved[i]=s:saved.unshift(s);persist();list();status("اتحفظ")};
-$("new").onclick=()=>{write({prog:3,hours:130,mon:4,year:new Date().getFullYear(),marks:"",max:6300,nat:"Egyptian",grade:"auto"});cityTouched=false;render()};
+$("new").onclick=()=>{const L=getLast()||{};write({prog:3,hours:130,mon:L.mon??4,year:L.year||new Date().getFullYear(),fc:L.fc||"",uc:L.uc||"",marks:"",max:6300,nat:"Egyptian",grade:"auto"});cityTouched=false;render()};
 
 function doPrint(html){$("printArea").innerHTML=html;try{print()}catch(e){status("الطباعة مش متاحة هنا، افتح الصفحة في تبويب مستقل")}}
 $("print").onclick=()=>doPrint(`<div class="cert">${$("sheet").innerHTML}</div>`);
@@ -240,12 +282,13 @@ $("file").onchange=async e=>{const f=e.target.files[0];if(!f)return;
  try{const wb=XLSX.read(await f.arrayBuffer(),{cellDates:true}),rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]);let n=0;
  rows.forEach(r0=>{const r={};for(const k in r0)r[k.trim().toLowerCase()]=r0[k];if(!r.name)return;
   const fw=/foreign|وافد/i.test(String(r.origin||"")),p=fw?null:parseID(String(r.id||"")),pi=PROGS.findIndex(x=>String(r.program||"").toLowerCase().includes(x.toLowerCase().split(" ")[0]));
-  const s={name:String(r.name).toUpperCase(),nid:String(r.id||""),dob:p?p.dob:toISO(r.dob),city:r.city||(p&&p.gov)||"",nat:r.nationality||(fw?"":"Egyptian"),addr:r.address||r.city||"",prog:pi>=0?pi:3,hours:+r.hours||130,mon:Math.max(0,MON.findIndex(m=>m.toLowerCase()===String(r.month||"").toLowerCase())),year:+r.year||new Date().getFullYear(),marks:+r.marks||0,max:+r.max||6300,grade:"auto",fc:toISO(r.fc),uc:toISO(r.uc),g:fw?"m":"auto",st:/special|خاص/i.test(String(r.type||""))?"sp":"reg",or:fw?"fw":"eg"};
+  const L=getLast()||{},mi=MON.findIndex(m=>m.toLowerCase()===String(r.month||"").toLowerCase());
+  const s={name:String(r.name).toUpperCase(),nid:String(r.id||""),dob:p?p.dob:toISO(r.dob),city:r.city||(p&&p.gov)||"",nat:r.nationality||(fw?"":"Egyptian"),addr:r.address||r.city||"",prog:pi>=0?pi:3,hours:+r.hours||130,mon:mi>=0?mi:(+L.mon||0),year:+r.year||+L.year||new Date().getFullYear(),marks:+r.marks||0,max:+r.max||6300,grade:"auto",fc:toISO(r.fc)||L.fc||"",uc:toISO(r.uc)||L.uc||"",g:fw?"m":"auto",st:/special|خاص/i.test(String(r.type||""))?"sp":"reg",or:fw?"fw":"eg"};
   const i=saved.findIndex(x=>s.nid&&x.nid===s.nid);i>=0?saved[i]=s:saved.push(s);n++});
  persist();list();status("اتستورد "+n+" خريج")}catch(err){status("الملف مش مقروء")}
  e.target.value=""};
 
-load();write(DEF);cityTouched=true;list();render();
+load();write(DEF);{const L=getLast();if(L)LASTK.forEach(k=>{if(L[k]!==undefined&&L[k]!=="")$(k).value=L[k]})}cityTouched=true;list();render();
 </script>
 </body>
 </html>
