@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>استوديو الشهادات</title>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=EB+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=EB+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
 :root{color-scheme:light;--bg:#eef1f5;--panel:#fff;--ink:#1c2733;--mute:#66758a;--line:#d9e0e8;--acc:#0e6b73;--acc2:#e3f2f3;--warn:#b4531a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -81,6 +81,65 @@ button:hover{border-color:var(--acc)}
 @media(max-width:980px){.app{grid-template-columns:1fr;padding:12px}.stage{position:static}}
 #printArea{display:none}
 @media print{@page{size:A4;margin:0}body{background:#fff}.app{display:none}#printArea{display:block}.cert{box-shadow:none}.cert .lh.blank{border:0;color:transparent}}
+
+/* ===== Typography control ===== */
+:root{--k:1;--wb:500}
+.cert .int{font-size:calc(16.5px*var(--k));font-weight:var(--wb)}
+.cert .nm{font-size:calc(25px*var(--k));font-weight:clamp(400,calc(var(--wb) + 100),800)}
+.cert .f small{font-size:calc(12.5px*var(--k))}
+.cert .f b{font-size:calc(18px*var(--k));font-weight:var(--wb)}
+.cert .deg{font-size:calc(16.5px*var(--k));font-weight:var(--wb)}
+.cert .deg b{font-weight:clamp(400,calc(var(--wb) + 100),800)}
+.cert .gr{font-size:calc(16.5px*var(--k));font-weight:var(--wb)}
+.cert .gr small{font-size:.79em;font-weight:inherit}
+.cert .lh{font-size:calc(20px*var(--k))}
+.cert .f small{font-weight:var(--wb)}
+.cert .gr .g{font-size:1.94em;font-weight:clamp(400,calc(var(--wb) + 100),800)}
+.cert .gr .m{font-size:.94em;font-weight:inherit}
+.cert .note{font-size:calc(14.5px*var(--k));font-weight:var(--wb)}
+.cert .sgs{font-size:calc(14px*var(--k));font-weight:var(--wb)}
+.cert .box{font-size:calc(13.5px*var(--k));font-weight:var(--wb)}
+.cert .box h4{font-size:calc(15px*var(--k))}
+.cert .ttl{font-size:calc(34px*var(--k))}
+.tp{display:flex;flex-direction:column;gap:14px}
+.tp .hd{display:flex;align-items:baseline;justify-content:space-between}
+.tp .hd label{margin:0;font-weight:600;color:var(--ink);font-size:13px}
+.tp .val{font:600 13px/1 "IBM Plex Sans Arabic",sans-serif;color:var(--acc);background:var(--acc2);padding:4px 9px;border-radius:99px;min-width:52px;text-align:center;direction:ltr}
+.stp{display:flex;align-items:center;gap:10px;margin-top:8px}
+.stp button{width:34px;height:34px;padding:0;border-radius:50%;font-size:18px;line-height:1;flex:none;display:grid;place-items:center}
+.rng{-webkit-appearance:none;appearance:none;flex:1;height:6px;border-radius:99px;border:0;padding:0;background:linear-gradient(to right,var(--acc) var(--p,50%),var(--line) var(--p,50%));direction:ltr}
+.rng:focus{outline:none;background:linear-gradient(to right,var(--acc) var(--p,50%),var(--line) var(--p,50%))}
+.rng::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--acc);box-shadow:0 2px 6px rgba(14,107,115,.3);cursor:grab}
+.rng::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--acc);cursor:grab}
+.wts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.wts button{padding:8px 2px;font-family:"EB Garamond",serif;font-size:17px;line-height:1.1;display:flex;flex-direction:column;align-items:center;gap:2px}
+.wts button[data-w="400"]{font-weight:400}.wts button[data-w="500"]{font-weight:500}.wts button[data-w="600"]{font-weight:600}.wts button[data-w="700"]{font-weight:700}
+.wts button small{font:400 11px "IBM Plex Sans Arabic",sans-serif;color:var(--mute)}
+.wts button.on{background:var(--acc);border-color:var(--acc);color:#fff}.wts button.on small{color:#d5eef0}
+.tp .rs{align-self:flex-start;font-size:12.5px;padding:5px 12px}
+#ftb{position:fixed;z-index:50;display:none;align-items:center;gap:2px;background:#1c2733;color:#fff;border-radius:12px;padding:5px;box-shadow:0 10px 30px rgba(0,0,0,.28);direction:ltr;font-family:"IBM Plex Sans Arabic",sans-serif;user-select:none;-webkit-user-select:none}
+#ftb::after{content:"";position:absolute;left:var(--ax,50%);bottom:-5px;width:10px;height:10px;background:#1c2733;transform:translateX(-50%) rotate(45deg)}
+#ftb.dn::after{bottom:auto;top:-5px}
+#ftb button{background:transparent;border:0;color:#fff;border-radius:8px;min-width:30px;height:30px;padding:0 6px;font-size:15px;line-height:1}
+#ftb button:hover{background:rgba(255,255,255,.14)}
+#ftb button.on{background:var(--acc)}
+#ftb .sz{min-width:42px;text-align:center;font-size:12.5px;font-weight:600}
+#ftb i{width:1px;height:18px;background:rgba(255,255,255,.2);margin:0 3px}
+#ftb .bw{font-family:"EB Garamond",serif;font-size:16px}
+@media print{#ftb{display:none!important}}
+
+/* ===== Auto vertical spacing ===== */
+:root{--sp:1}
+.cert{line-height:calc(1.1 + .25*var(--sp))}
+.cert .ttl{margin-bottom:calc(6px*var(--sp))}
+.cert .nm{margin:calc(8px*var(--sp)) 10px calc(14px*var(--sp));padding-bottom:calc(8px*var(--sp))}
+.cert .f{padding:calc(3px*var(--sp)) 0}
+.cert .deg{margin:calc(14px*var(--sp)) 0 calc(12px*var(--sp))}
+.cert .gr{margin:calc(12px*var(--sp)) 0 calc(14px*var(--sp));padding:calc(10px*var(--sp)) 18px}
+.cert .note{margin-top:calc(12px*var(--sp))}
+.cert .sgs{margin-top:calc(46px*var(--sp))}
+.cert .box{margin-top:calc(24px*var(--sp));padding-top:calc(8px*var(--sp));padding-bottom:calc(12px*var(--sp))}
+.cert .box h4{margin-bottom:calc(30px*var(--sp))}
 </style>
 </head>
 <body>
@@ -117,6 +176,16 @@ button:hover{border-color:var(--acc)}
   <p class="hint">لو شلت العلامة، العنوان هيتكتب في الشهادة نفسها. وتقدر تضغط على أي سطر في المعاينة وتعدّله مباشرة قبل الطباعة.</p>
  </div>
 
+ <div class="panel tp"><h2 style="margin:0">الخط</h2>
+  <div><div class="hd"><label>حجم الخط</label><span class="val" id="kv">100%</span></div>
+   <div class="stp"><button id="kdn" title="أصغر">−</button><input type="range" class="rng" id="kr" min="80" max="130" step="1" value="100" dir="ltr"><button id="kup" title="أكبر">+</button></div>
+   <div class="dm" id="km"></div></div>
+  <div><div class="hd"><label>سمك الخط</label><span class="val" id="wv">500</span></div>
+   <div class="wts" id="wts"><button data-w="400">Aa<small>خفيف</small></button><button data-w="500">Aa<small>عادي</small></button><button data-w="600">Aa<small>سميك</small></button><button data-w="700">Aa<small>أسمك</small></button></div></div>
+  <p class="hint" style="margin:0">دول بيأثروا على الشهادة كلها. ولو عايز تعدّل سطر واحد بس: اضغط عليه في المعاينة هيظهر شريط صغير فوقه للحجم والسمك.</p>
+  <button class="rs" id="trs">رجوع للافتراضي</button>
+ </div>
+
  <div class="panel"><h2>الخريجين المحفوظين</h2>
   <div class="row"><button class="pri" id="save">حفظ الخريج</button><button id="new">جديد</button></div>
   <input id="q" placeholder="بحث بالاسم أو الرقم القومي" style="margin-top:8px">
@@ -132,6 +201,7 @@ button:hover{border-color:var(--acc)}
  <div id="wrap"><div id="scaler"><div class="cert" id="sheet"></div></div></div>
 </div></div>
 </div>
+<div id="ftb"><button data-a="dn" title="تصغير">A−</button><span class="sz" id="fsz">16</span><button data-a="up" title="تكبير">A+</button><i></i><button class="bw" data-w="400" style="font-weight:400">B</button><button class="bw" data-w="500" style="font-weight:500">B</button><button class="bw" data-w="600" style="font-weight:600">B</button><button class="bw" data-w="700" style="font-weight:700">B</button><i></i><button data-a="rs" title="إلغاء تعديل السطر">↺</button></div>
 <div id="printArea"></div>
 
 <script>
@@ -289,6 +359,52 @@ $("file").onchange=async e=>{const f=e.target.files[0];if(!f)return;
  e.target.value=""};
 
 load();write(DEF);{const L=getLast();if(L)LASTK.forEach(k=>{if(L[k]!==undefined&&L[k]!=="")$(k).value=L[k]})}cityTouched=true;list();render();
+/* ===== Typography control ===== */
+const TK="certType";let TY={k:100,w:500};
+try{Object.assign(TY,JSON.parse(localStorage.getItem(TK)||"{}"))}catch(e){}
+function applyType(save){const r=document.documentElement;r.style.setProperty("--k",TY.k/100);r.style.setProperty("--wb",TY.w);
+ $("kr").value=TY.k;$("kr").style.setProperty("--p",((TY.k-80)/50*100)+"%");$("kv").textContent=TY.k+"%";$("wv").textContent=TY.w;
+ document.querySelectorAll("#wts button").forEach(b=>b.classList.toggle("on",+b.dataset.w===TY.w));
+ if(save)try{localStorage.setItem(TK,JSON.stringify(TY))}catch(e){}
+ requestAnimationFrame(chkFit)}
+let BASE=null;
+const lastBottom=()=>{const l=$("sheet").lastElementChild;return l?l.offsetTop+l.offsetHeight:0};
+const setSp=v=>document.documentElement.style.setProperty("--sp",v);
+function autoSpace(){const r=document.documentElement.style;
+ if(BASE===null){const k=r.getPropertyValue("--k"),w=r.getPropertyValue("--wb");
+  r.setProperty("--k",1);r.setProperty("--wb",500);setSp(1);
+  BASE=Math.min(lastBottom(),1123-34);
+  r.setProperty("--k",k||1);r.setProperty("--wb",w||500)}
+ setSp(1);if(lastBottom()<=BASE)return;
+ let lo=.15,hi=1;for(let i=0;i<10;i++){const m=(lo+hi)/2;setSp(m);lastBottom()<=BASE?lo=m:hi=m}
+ setSp(lo)}
+function chkFit(){autoSpace();const l=$("sheet").lastElementChild;if(!l)return;const over=l.offsetTop+l.offsetHeight>1123-34;
+ $("km").textContent=over?"⚠ المحتوى زاد عن الصفحة — صغّر الحجم شوية":"";$("km").className="dm"+(over?" bad":"")}
+$("kr").oninput=e=>{TY.k=+e.target.value;applyType(1)};
+$("kdn").onclick=()=>{TY.k=Math.max(80,TY.k-1);applyType(1)};
+$("kup").onclick=()=>{TY.k=Math.min(130,TY.k+1);applyType(1)};
+$("wts").onclick=e=>{const b=e.target.closest("button");if(b){TY.w=+b.dataset.w;applyType(1)}};
+$("trs").onclick=()=>{TY={k:100,w:500};applyType(1)};
+const _r=render;render=function(){_r();chkFit()};
+
+const tb=$("ftb");let cur=null;
+function showTb(el){cur=el;const cs=getComputedStyle(el);$("fsz").textContent=Math.round(parseFloat(cs.fontSize));
+ const w=Math.round(parseInt(cs.fontWeight)/100)*100;tb.querySelectorAll("[data-w]").forEach(b=>b.classList.toggle("on",+b.dataset.w===w));
+ tb.style.display="flex";const r=el.getBoundingClientRect(),t=tb.getBoundingClientRect();
+ let x=Math.min(Math.max(8,r.left+r.width/2-t.width/2),innerWidth-t.width-8),y=r.top-t.height-10,dn=false;
+ if(y<8){y=r.bottom+10;dn=true}
+ tb.style.left=x+"px";tb.style.top=y+"px";tb.classList.toggle("dn",dn);tb.style.setProperty("--ax",Math.min(Math.max(16,r.left+r.width/2-x),t.width-16)+"px")}
+$("sheet").addEventListener("focusin",e=>{const el=e.target.closest("[contenteditable]");if(el)showTb(el)});
+$("sheet").addEventListener("focusout",()=>setTimeout(()=>{if(!$("sheet").contains(document.activeElement)){tb.style.display="none";cur=null}},120));
+tb.addEventListener("mousedown",e=>e.preventDefault());
+tb.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!cur)return;
+ if(b.dataset.w){cur.style.fontWeight=b.dataset.w;cur.style.setProperty("--wb",b.dataset.w)}
+ else if(b.dataset.a==="rs"){["font-size","font-weight","--k","--wb"].forEach(x=>cur.style.removeProperty(x))}
+ else{const k=parseFloat(getComputedStyle(cur).getPropertyValue("--k"))||1;cur.style.setProperty("--k",Math.max(.5,Math.min(2.5,k+(b.dataset.a==="up"?.04:-.04))).toFixed(3))}
+ showTb(cur);chkFit()});
+addEventListener("scroll",()=>{if(cur)showTb(cur)},true);addEventListener("resize",()=>{if(cur)showTb(cur)});
+applyType(0);
+$("sheet").addEventListener("input",chkFit);
 </script>
 </body>
 </html>
