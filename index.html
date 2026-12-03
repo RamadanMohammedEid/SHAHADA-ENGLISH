@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>استوديو الشهادات</title>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=EB+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=EB+Garamond:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
 :root{color-scheme:light;--bg:#eef1f5;--panel:#fff;--ink:#1c2733;--mute:#66758a;--line:#d9e0e8;--acc:#0e6b73;--acc2:#e3f2f3;--warn:#b4531a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -78,6 +78,9 @@ button:hover{border-color:var(--acc)}
 .cert .box h4{margin:0 0 30px;font-size:15px;font-weight:600;color:#1d3557}
 .cert .two{gap:30px}.cert .box .two span{flex:1;border-top:1px solid #6b7686;padding-top:4px;text-align:center}
 .dm{font-size:12px;min-height:18px;margin-top:3px;color:var(--mute)}.dm.ok{color:#1b7a3d}.dm.bad{color:var(--warn)}.dsel{display:grid;grid-template-columns:1fr 1.7fr 1.2fr;gap:6px}.dsel input{text-align:center;padding:9px 6px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.gdate .row>#mon{flex:2}.gdate .row>#year{flex:1}
+.gdate select,.gdate input{padding:11px 12px;font-size:16px;font-weight:600}
 @media(max-width:980px){.app{grid-template-columns:1fr;padding:12px}.stage{position:static}}
 #printArea{display:none}
 @media print{@page{size:A4;margin:0}body{background:#fff}.app{display:none}#printArea{display:block}.cert{box-shadow:none}.cert .lh.blank{border:0;color:transparent}}
@@ -140,6 +143,133 @@ button:hover{border-color:var(--acc)}
 .cert .sgs{margin-top:calc(46px*var(--sp))}
 .cert .box{margin-top:calc(24px*var(--sp));padding-top:calc(8px*var(--sp));padding-bottom:calc(12px*var(--sp))}
 .cert .box h4{margin-bottom:calc(30px*var(--sp))}
+/* ===== Themes (same page margins in all) ===== */
+.thm{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
+.thm button{display:flex;align-items:center;gap:10px;padding:8px 10px;text-align:right;border-width:2px;border-radius:12px;line-height:1.35}
+.thm button.on{border-color:var(--acc);background:var(--acc2)}
+.thm b{display:block;font-size:13.5px;font-weight:600}.thm small{display:block;font-size:11.5px;color:var(--mute)}
+.thm .pv{flex:none;width:34px;height:48px;border-radius:3px;border:1px solid var(--line);background:#fff}
+.thm .p1{background:linear-gradient(#1d3557,#1d3557) 50% 12px/22px 3px,linear-gradient(#b08d3c,#b08d3c) 50% 19px/26px 1px,linear-gradient(#f3ead2,#f3ead2) 50% 30px/24px 8px,#fff;background-repeat:no-repeat}
+.thm .p2{background:linear-gradient(#0f766e,#0f766e) 0 0/4px 100%,linear-gradient(#0f2f3a,#0f2f3a) 9px 12px/19px 4px,linear-gradient(#e6f2f1,#e6f2f1) 9px 20px/20px 7px,linear-gradient(#0f2f3a,#0f2f3a) 9px 31px/20px 8px,#fff;background-repeat:no-repeat}
+.thm .p3{background:linear-gradient(#111,#111) 50% 8px/20px 3px,linear-gradient(#111,#111) 50% 14px/8px 2px,linear-gradient(#888,#888) 50% 20px/24px 1px,linear-gradient(#888,#888) 50% 24px/24px 1px,linear-gradient(#111,#111) 50% 30px/24px 2px,linear-gradient(#111,#111) 50% 38px/24px 2px,#fff;background-repeat:no-repeat}
+.thm .p4{background:linear-gradient(#111,#111) 50% 9px/20px 2px,linear-gradient(#111,#111) 50% 12px/26px 1px,linear-gradient(#111,#111) 50% 17px/20px 3px,linear-gradient(#888,#888) 5px 23px/10px 1px,linear-gradient(#888,#888) 19px 23px/10px 1px,linear-gradient(#888,#888) 5px 27px/10px 1px,linear-gradient(#888,#888) 19px 27px/10px 1px,linear-gradient(#111,#111) 5px 32px/24px 1px,linear-gradient(#111,#111) 5px 39px/24px 1px,#fff;background-repeat:no-repeat}
+.thm .p5{border:3px double #14213d;background:linear-gradient(#14213d,#14213d) 50% 5px/16px 2px,linear-gradient(#9a7b2f,#9a7b2f) 50% 10px/18px 1px,linear-gradient(#14213d,#14213d) 50% 15px/20px 2px,linear-gradient(#888,#888) 50% 21px/22px 1px,linear-gradient(#888,#888) 50% 25px/22px 1px,linear-gradient(#888,#888) 50% 29px/22px 1px,linear-gradient(#e3d9b8,#e3d9b8) 50% 34px/22px 5px,linear-gradient(#14213d,#14213d) 50% 42px/22px 1px,#fff;background-repeat:no-repeat}
+.thm button:last-child:nth-child(odd){grid-column:1/-1}
+.thm button{transition:transform .15s,box-shadow .15s}.thm button:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(14,107,115,.15)}
+@media(max-width:620px){.thm button{flex-direction:column;text-align:center;gap:6px}.thm small{display:none}}
+
+/* --- Modern (B/W-print safe: no dark filled blocks, no light-on-dark text) --- */
+.cert.t-modern{font-family:"Source Sans 3","Segoe UI",Arial,sans-serif;color:#1e2b33}
+.cert.t-modern::before{content:"";position:absolute;left:46px;top:236px;bottom:96px;width:5px;border-radius:5px;background:#0f2f3a}
+.cert.t-modern .lh{color:#0f2f3a}
+.cert.t-modern .ttl{justify-content:flex-start;font-weight:700;letter-spacing:0;color:#0f2f3a;font-size:calc(31px*var(--k))}
+.cert.t-modern .ttl::before{display:none}
+.cert.t-modern .ttl::after{height:3px;border-radius:3px;background:#0f2f3a;flex:1}
+.cert.t-modern .int{text-align:left;font-style:normal;color:#33434a;font-size:calc(15.5px*var(--k))}
+.cert.t-modern .nm{text-align:left;margin:calc(4px*var(--sp)) 0 calc(14px*var(--sp));padding:0 0 calc(6px*var(--sp));font-size:calc(27px*var(--k));font-weight:clamp(500,calc(var(--wb) + 200),800);color:#0b4a45;border-bottom:1.5px solid #0f2f3a;letter-spacing:.3px}
+.cert.t-modern .led{gap:calc(7px*var(--sp)) 8px}
+.cert.t-modern .f{background:#f2f7f7;border:0;border-bottom:1px solid #7f9ea1;border-radius:7px 7px 0 0;padding:calc(4px*var(--sp)) 12px}
+.cert.t-modern .f small{font-style:normal;font-size:calc(11.5px*var(--k));color:#3b5358;text-transform:uppercase;letter-spacing:.6px;font-weight:600}
+.cert.t-modern .f b{font-size:calc(16.5px*var(--k));font-weight:clamp(400,calc(var(--wb) + 100),700);color:#142a33}
+.cert.t-modern .deg{text-align:left;font-size:calc(16px*var(--k))}
+.cert.t-modern .deg b{color:#0b4a45}
+.cert.t-modern .gr{text-align:left;border:0;border-left:6px solid #0f2f3a;border-top:1px solid #0f2f3a;border-bottom:1px solid #0f2f3a;border-radius:0;background:#fff;color:#0f2f3a;padding:calc(11px*var(--sp)) 20px}
+.cert.t-modern .gr small{font-style:normal;color:#33434a}
+.cert.t-modern .gr .g{color:#0f2f3a;font-weight:800}
+.cert.t-modern .gr .m{color:#1e2b33}
+.cert.t-modern .note{text-align:left;font-size:calc(14px*var(--k));color:#33434a}
+.cert.t-modern .sgs{gap:16px}
+.cert.t-modern .sgs div{border-top:2px solid #0f2f3a;font-weight:600}
+.cert.t-modern .box{border:1px solid #5d7a80;border-radius:10px;background:#fff}
+.cert.t-modern .box h4{color:#0b4a45;font-weight:700}
+.cert.t-modern .box .two span{border-top:1px dashed #5d7a80}
+
+/* --- Professional (no frame, B/W-print safe) --- */
+.cert.t-pro{font-family:"EB Garamond","Times New Roman",serif;color:#111}
+.cert.t-pro .lh{color:#111}
+.cert.t-pro .ttl{display:block;text-align:center;font-family:"Source Sans 3","Segoe UI",Arial,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:5px;padding-left:5px;color:#111;font-size:calc(27px*var(--k))}
+.cert.t-pro .ttl::before{display:none}
+.cert.t-pro .ttl::after{display:block;flex:none;width:72px;height:3px;background:#111;margin:calc(10px*var(--sp)) auto 0}
+.cert.t-pro .int{text-align:center;font-style:normal;color:#222;font-size:calc(16px*var(--k))}
+.cert.t-pro .nm{text-align:center;border:0;padding:0;color:#111;font-size:calc(26px*var(--k));font-weight:clamp(500,calc(var(--wb) + 100),800);letter-spacing:.3px;margin:calc(4px*var(--sp)) 0 calc(12px*var(--sp))}
+.cert.t-pro .led{gap:0 40px}
+.cert.t-pro .f{border-bottom:1px solid #777;padding:calc(2px*var(--sp)) 0}
+.cert.t-pro .f small{font-family:"Source Sans 3","Segoe UI",Arial,sans-serif;font-style:normal;text-transform:uppercase;letter-spacing:1px;font-size:calc(11px*var(--k));color:#333;font-weight:600}
+.cert.t-pro .f b{font-size:calc(17px*var(--k));font-weight:clamp(500,calc(var(--wb) + 100),700);color:#111}
+.cert.t-pro .deg{text-align:center;color:#111;font-size:calc(16.5px*var(--k))}
+.cert.t-pro .deg b{color:#111;font-weight:700}
+.cert.t-pro .gr{border:0;border-top:2px solid #111;border-bottom:2px solid #111;background:none;padding:calc(8px*var(--sp)) 10px}
+.cert.t-pro .gr small{font-family:"Source Sans 3","Segoe UI",Arial,sans-serif;font-style:normal;text-transform:uppercase;letter-spacing:1px;color:#333;font-weight:600;font-size:.72em}
+.cert.t-pro .gr .g{color:#111;font-weight:800;letter-spacing:1px}
+.cert.t-pro .gr .m{color:#222}
+.cert.t-pro .note{text-align:center;font-style:italic;color:#222}
+.cert.t-pro .sgs{gap:28px}
+.cert.t-pro .sgs div{border-top:1.5px solid #111;padding-top:6px;font-weight:600}
+.cert.t-pro .box{border:0;border-top:1px solid #111;padding-left:0;padding-right:0;width:auto}
+.cert.t-pro .box h4{color:#111;font-weight:700;text-transform:uppercase;letter-spacing:1.5px}
+.cert.t-pro .box .two span{border-top:1px solid #555}
+/* --- Luxe (formal: no ornaments, B/W-print safe) --- */
+.cert.t-lux{font-family:"EB Garamond","Times New Roman",serif;color:#111;font-variant-numeric:lining-nums}
+.cert.t-lux .lh{color:#111}
+.cert.t-lux .ttl{display:block;text-align:center;font-weight:700;text-transform:uppercase;letter-spacing:3px;padding-left:3px;color:#111;font-size:calc(26px*var(--k))}
+.cert.t-lux .ttl::before{display:none}
+.cert.t-lux .ttl::after{display:block;flex:none;width:100%;height:0;background:none;border-top:1.5px solid #111;margin:calc(8px*var(--sp)) 0 0}
+.cert.t-lux .int{text-align:center;font-style:normal;color:#111;font-size:calc(16px*var(--k))}
+.cert.t-lux .nm{text-align:center;font-weight:700;color:#111;font-size:calc(25px*var(--k));letter-spacing:.3px;border:0;background:none;margin:calc(4px*var(--sp)) 0 calc(12px*var(--sp));padding:0}
+.cert.t-lux .led{gap:0 30px}
+.cert.t-lux .f{border:0;border-bottom:1px solid #555;padding:calc(3px*var(--sp)) 0}
+.cert.t-lux .f small{font-style:normal;font-size:calc(12px*var(--k));color:#222}
+.cert.t-lux .f b{font-size:calc(17px*var(--k));font-weight:clamp(500,calc(var(--wb) + 100),700);color:#111}
+.cert.t-lux .deg{text-align:center;color:#111;font-size:calc(16px*var(--k))}
+.cert.t-lux .deg b{color:#111;font-weight:700}
+.cert.t-lux .gr{border:1px solid #111;background:#fff;text-align:center;padding:calc(10px*var(--sp)) 18px}
+.cert.t-lux .gr small{font-style:normal;color:#222}
+.cert.t-lux .gr .g{color:#111;font-weight:800;letter-spacing:.5px}
+.cert.t-lux .gr .m{color:#111}
+.cert.t-lux .note{text-align:center;font-style:normal;color:#111}
+.cert.t-lux .sgs{gap:28px}
+.cert.t-lux .sgs div{border-top:1px solid #111;padding-top:6px;font-weight:600}
+.cert.t-lux .box{border:1px solid #111;width:auto;padding-left:16px;padding-right:16px}
+.cert.t-lux .box h4{color:#111;font-weight:700}
+.cert.t-lux .box .two span{border-top:1px solid #111}
+/* --- Academic (formal charter: double frame, corner brackets, seal rings, ledger rows) --- */
+.cert.t-acad{font-family:"EB Garamond","Times New Roman",serif;color:#14213d;font-variant-numeric:lining-nums}
+.cert.t-acad .lh{color:#14213d}
+.cert.t-acad .ttl{display:block;text-align:center;font-weight:600;font-variant:small-caps;letter-spacing:5px;padding-left:5px;color:#14213d;font-size:calc(30px*var(--k));margin-bottom:calc(8px*var(--sp))}
+.cert.t-acad .ttl::before{display:none}
+.cert.t-acad .ttl::after{content:"\25C6";display:block;flex:none;width:100%;height:auto;margin-top:calc(8px*var(--sp));font-size:9px;line-height:9px;letter-spacing:0;color:#9a7b2f;text-align:center;
+ background:linear-gradient(#9a7b2f,#9a7b2f) 0 50%/calc(50% - 14px) 1px no-repeat,linear-gradient(#9a7b2f,#9a7b2f) 100% 50%/calc(50% - 14px) 1px no-repeat}
+.cert.t-acad .int{text-align:center;font-style:italic;color:#2b3550;font-size:calc(16px*var(--k))}
+.cert.t-acad .nm{text-align:center;font-weight:700;color:#14213d;font-size:calc(28px*var(--k));letter-spacing:1px;margin:calc(8px*var(--sp)) 0 calc(14px*var(--sp));padding:0 0 calc(8px*var(--sp));border-bottom:0;
+ background:linear-gradient(#14213d,#14213d) 50% 100%/70% 1px no-repeat,linear-gradient(#9a7b2f,#9a7b2f) 50% calc(100% - 3px)/70% 1px no-repeat}
+.cert.t-acad .led{grid-template-columns:1fr;gap:0}
+.cert.t-acad .f{display:flex;align-items:baseline;gap:12px;border:0;border-bottom:1px dotted #6b7690;padding:calc(3px*var(--sp)) 0}
+.cert.t-acad .f small{flex:none;width:27%;font-style:normal;font-variant:small-caps;text-transform:none;letter-spacing:.8px;font-size:calc(13.5px*var(--k));color:#4a5578;font-weight:600;line-height:1.3}
+.cert.t-acad .f b{flex:1;font-size:calc(17px*var(--k));font-weight:clamp(500,calc(var(--wb) + 100),700);color:#14213d}
+.cert.t-acad .gr+.led{grid-template-columns:1fr 1fr;gap:0 26px}
+.cert.t-acad .gr+.led .f{display:block}
+.cert.t-acad .gr+.led .f small{width:auto;margin-bottom:1px}
+.cert.t-acad .deg{text-align:center;color:#14213d;font-size:calc(16.5px*var(--k));margin:calc(14px*var(--sp)) 0 calc(10px*var(--sp))}
+.cert.t-acad .deg b{color:#14213d;font-weight:700}
+.cert.t-acad .gr{border:0;border-top:3px double #14213d;border-bottom:3px double #14213d;background:linear-gradient(90deg,transparent,#f4efe1 20%,#f4efe1 80%,transparent);padding:calc(9px*var(--sp)) 18px;text-align:center}
+.cert.t-acad .gr small{font-style:normal;font-variant:small-caps;letter-spacing:1.5px;color:#4a5578;font-size:.85em}
+.cert.t-acad .gr .g{color:#14213d;font-weight:800;text-transform:uppercase;letter-spacing:4px;padding-left:4px;font-size:1.75em}
+.cert.t-acad .gr .m{color:#14213d}
+.cert.t-acad .note{text-align:center;font-style:italic;color:#2b3550;font-size:calc(14px*var(--k))}
+.cert.t-acad .sgs{gap:26px}
+.cert.t-acad .sgs div{border-top:1.5px solid #14213d;padding-top:6px;font-weight:600;font-variant:small-caps;letter-spacing:.6px;color:#14213d;font-size:calc(14px*var(--k))}
+.cert.t-acad .box{border:1px solid #14213d;outline:1px solid #14213d;outline-offset:3px;margin-left:4px;margin-right:4px;background:#fff}
+.cert.t-acad .box h4{text-align:center;font-variant:small-caps;letter-spacing:2px;color:#14213d;font-weight:700}
+.cert.t-acad .box .two span{border-top:1px solid #14213d}
+.thm{grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:10px}
+.thm button,.thm button:last-child:nth-child(odd){grid-column:auto;flex-direction:column;gap:4px;padding:6px 4px;text-align:center;border-width:1.5px;border-radius:9px}
+.thm .pv{zoom:.72}
+.thm b{font-size:12px;line-height:1.2}
+.thm small{display:none}
+@media(max-width:620px){.thm{grid-template-columns:repeat(3,1fr)}}
+/* header placeholder */
+.cert[class] .lh.blank{color:#b7c0cb;font-family:"IBM Plex Sans Arabic",sans-serif}
+@media print{.cert[class] .lh.blank{color:transparent;border:0}}
 </style>
 </head>
 <body>
@@ -159,10 +289,12 @@ button:hover{border-color:var(--acc)}
 
  <div class="panel"><h2>البيانات الأكاديمية</h2><div class="grid">
   <div class="full"><label>البرنامج</label><select id="prog"></select><div class="calc" id="ptr" hidden></div></div>
-  <div><label>الساعات المعتمدة</label><input id="hours" type="number" min="1"></div>
-  <div><label>تاريخ التخرج</label><div class="row"><select id="mon"></select><input id="year" type="number" min="2000" max="2100"></div></div>
-  <div><label>مجموع الدرجات</label><input id="marks" type="number" min="0"></div>
-  <div><label>الدرجة العظمى</label><input id="max" type="number" min="1"></div>
+  <div class="full gdate"><label>تاريخ التخرج</label><div class="row"><select id="mon"></select><input id="year" type="number" min="2000" max="2100"></div></div>
+  <div class="full g3">
+   <div><label>الساعات المعتمدة</label><input id="hours" type="number" min="1"></div>
+   <div><label>مجموع الدرجات</label><input id="marks" type="number" min="0"></div>
+   <div><label>الدرجة العظمى</label><input id="max" type="number" min="1"></div>
+  </div>
   <div class="full calc" id="calc"></div>
   <div class="full"><label>التقدير</label><select id="grade"><option value="auto">تلقائي حسب اللائحة</option><option>Excellent</option><option>Very Good</option><option>Good</option><option>Pass</option></select></div>
   <div class="full"><label>اعتماد مجلس الكلية</label><input id="fc" type="date"></div>
@@ -197,6 +329,13 @@ button:hover{border-color:var(--acc)}
 </div>
 
 <div class="stage"><div class="panel">
+ <div class="thm" id="thm">
+  <button data-t="classic"><span class="pv p1"></span><span><b>الكلاسيكي</b><small>كحلي وذهبي هادي</small></span></button>
+  <button data-t="modern"><span class="pv p2"></span><span><b>العصري</b><small>خط حديث ومحاذاة يسار</small></span></button>
+  <button data-t="pro"><span class="pv p3"></span><span><b>الاحترافي</b><small>أبيض وأسود بدون إطار</small></span></button>
+  <button data-t="lux"><span class="pv p4"></span><span><b>الرسمي</b><small>رسمي بخطوط بسيطة</small></span></button>
+  <button data-t="acad"><span class="pv p5"></span><span><b>الأكاديمي</b><small>سجل رسمي بخطوط هادية</small></span></button>
+ </div>
  <div class="bar"><button class="pri" id="print">طباعة / حفظ PDF</button><span class="sp" id="status">المعاينة قابلة للتعديل</span></div>
  <div id="wrap"><div id="scaler"><div class="cert" id="sheet"></div></div></div>
 </div></div>
@@ -344,8 +483,8 @@ $("save").onclick=()=>{const s=read(),i=saved.findIndex(x=>s.nid&&x.nid===s.nid)
 $("new").onclick=()=>{const L=getLast()||{};write({prog:3,hours:130,mon:L.mon??4,year:L.year||new Date().getFullYear(),fc:L.fc||"",uc:L.uc||"",marks:"",max:6300,nat:"Egyptian",grade:"auto"});cityTouched=false;render()};
 
 function doPrint(html){$("printArea").innerHTML=html;try{print()}catch(e){status("الطباعة مش متاحة هنا، افتح الصفحة في تبويب مستقل")}}
-$("print").onclick=()=>doPrint(`<div class="cert">${$("sheet").innerHTML}</div>`);
-$("pall").onclick=()=>{const arr=sel.size?[...sel].map(i=>saved[i]):saved;if(!arr.length)return status("مفيش حاجة تتطبع");doPrint(arr.map(s=>`<div class="cert">${cert(s)}</div>`).join(""))};
+$("print").onclick=()=>doPrint(`<div class="${certClass()}">${$("sheet").innerHTML}</div>`);
+$("pall").onclick=()=>{const arr=sel.size?[...sel].map(i=>saved[i]):saved;if(!arr.length)return status("مفيش حاجة تتطبع");doPrint(arr.map(s=>`<div class="${certClass()}">${cert(s)}</div>`).join(""))};
 
 $("imp").onclick=()=>$("file").click();
 $("file").onchange=async e=>{const f=e.target.files[0];if(!f)return;
@@ -403,7 +542,14 @@ tb.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!cur)r
  else{const k=parseFloat(getComputedStyle(cur).getPropertyValue("--k"))||1;cur.style.setProperty("--k",Math.max(.5,Math.min(2.5,k+(b.dataset.a==="up"?.04:-.04))).toFixed(3))}
  showTb(cur);chkFit()});
 addEventListener("scroll",()=>{if(cur)showTb(cur)},true);addEventListener("resize",()=>{if(cur)showTb(cur)});
-applyType(0);
+/* ===== Themes ===== */
+const THK="certTheme",THEMES=["classic","modern","pro","lux","acad"];let TH="classic";
+try{let t=localStorage.getItem(THK);if(t==="royal")t="pro";if(THEMES.includes(t))TH=t}catch(e){}
+function certClass(){return"cert t-"+TH}
+function applyTheme(){$("sheet").className=certClass();document.querySelectorAll("#thm button").forEach(b=>{const on=b.dataset.t===TH;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});BASE=null;tb.style.display="none";cur=null;chkFit()}
+$("thm").onclick=e=>{const b=e.target.closest("button");if(!b||b.dataset.t===TH)return;TH=b.dataset.t;try{localStorage.setItem(THK,TH)}catch(x){}render();applyTheme()};
+applyType(0);applyTheme();
+if(document.fonts){const refit=()=>{BASE=null;chkFit()};document.fonts.ready.then(refit);document.fonts.addEventListener("loadingdone",refit)}
 $("sheet").addEventListener("input",chkFit);
 </script>
 </body>
