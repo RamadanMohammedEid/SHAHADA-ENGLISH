@@ -153,6 +153,7 @@ button:hover{border-color:var(--acc)}
 .thm .p2{background:linear-gradient(#0f766e,#0f766e) 0 0/4px 100%,linear-gradient(#0f2f3a,#0f2f3a) 9px 12px/19px 4px,linear-gradient(#e6f2f1,#e6f2f1) 9px 20px/20px 7px,linear-gradient(#0f2f3a,#0f2f3a) 9px 31px/20px 8px,#fff;background-repeat:no-repeat}
 .thm .p3{background:linear-gradient(#111,#111) 50% 8px/20px 3px,linear-gradient(#111,#111) 50% 14px/8px 2px,linear-gradient(#888,#888) 50% 20px/24px 1px,linear-gradient(#888,#888) 50% 24px/24px 1px,linear-gradient(#111,#111) 50% 30px/24px 2px,linear-gradient(#111,#111) 50% 38px/24px 2px,#fff;background-repeat:no-repeat}
 .thm .p4{background:linear-gradient(#111,#111) 50% 9px/20px 2px,linear-gradient(#111,#111) 50% 12px/26px 1px,linear-gradient(#111,#111) 50% 17px/20px 3px,linear-gradient(#888,#888) 5px 23px/10px 1px,linear-gradient(#888,#888) 19px 23px/10px 1px,linear-gradient(#888,#888) 5px 27px/10px 1px,linear-gradient(#888,#888) 19px 27px/10px 1px,linear-gradient(#111,#111) 5px 32px/24px 1px,linear-gradient(#111,#111) 5px 39px/24px 1px,#fff;background-repeat:no-repeat}
+.thm .p6{background:linear-gradient(#0f2f3a,#0f2f3a) 6px 12px/22px 4px,linear-gradient(#e6f2f1,#e6f2f1) 6px 20px/22px 7px,linear-gradient(#0f2f3a,#0f2f3a) 6px 31px/22px 8px,#fff;background-repeat:no-repeat}
 .thm .p5{border:3px double #14213d;background:linear-gradient(#14213d,#14213d) 50% 5px/16px 2px,linear-gradient(#9a7b2f,#9a7b2f) 50% 10px/18px 1px,linear-gradient(#14213d,#14213d) 50% 15px/20px 2px,linear-gradient(#888,#888) 50% 21px/22px 1px,linear-gradient(#888,#888) 50% 25px/22px 1px,linear-gradient(#888,#888) 50% 29px/22px 1px,linear-gradient(#e3d9b8,#e3d9b8) 50% 34px/22px 5px,linear-gradient(#14213d,#14213d) 50% 42px/22px 1px,#fff;background-repeat:no-repeat}
 .thm button:last-child:nth-child(odd){grid-column:1/-1}
 .thm button{transition:transform .15s,box-shadow .15s}.thm button:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(14,107,115,.15)}
@@ -232,6 +233,30 @@ button:hover{border-color:var(--acc)}
 .cert.t-lux .box{border:1px solid #111;width:auto;padding-left:16px;padding-right:16px}
 .cert.t-lux .box h4{color:#111;font-weight:700}
 .cert.t-lux .box .two span{border-top:1px solid #111}
+/* --- Modern 2 (same as Modern, without the side line) --- */
+.cert.t-modern2{font-family:"Source Sans 3","Segoe UI",Arial,sans-serif;color:#1e2b33}
+.cert.t-modern2 .lh{color:#0f2f3a}
+.cert.t-modern2 .ttl{justify-content:flex-start;font-weight:700;letter-spacing:0;color:#0f2f3a;font-size:calc(31px*var(--k))}
+.cert.t-modern2 .ttl::before{display:none}
+.cert.t-modern2 .ttl::after{height:3px;border-radius:3px;background:#0f2f3a;flex:1}
+.cert.t-modern2 .int{text-align:left;font-style:normal;color:#33434a;font-size:calc(15.5px*var(--k))}
+.cert.t-modern2 .nm{text-align:left;margin:calc(4px*var(--sp)) 0 calc(14px*var(--sp));padding:0 0 calc(6px*var(--sp));font-size:calc(27px*var(--k));font-weight:clamp(500,calc(var(--wb) + 200),800);color:#0b4a45;border-bottom:1.5px solid #0f2f3a;letter-spacing:.3px}
+.cert.t-modern2 .led{gap:calc(7px*var(--sp)) 8px}
+.cert.t-modern2 .f{background:#f2f7f7;border:0;border-bottom:1px solid #7f9ea1;border-radius:7px 7px 0 0;padding:calc(4px*var(--sp)) 12px}
+.cert.t-modern2 .f small{font-style:normal;font-size:calc(11.5px*var(--k));color:#3b5358;text-transform:uppercase;letter-spacing:.6px;font-weight:600}
+.cert.t-modern2 .f b{font-size:calc(16.5px*var(--k));font-weight:clamp(400,calc(var(--wb) + 100),700);color:#142a33}
+.cert.t-modern2 .deg{text-align:left;font-size:calc(16px*var(--k))}
+.cert.t-modern2 .deg b{color:#0b4a45}
+.cert.t-modern2 .gr{text-align:left;border:1.5px solid #0f2f3a;border-radius:8px;background:#fff;color:#0f2f3a;padding:calc(11px*var(--sp)) 20px}
+.cert.t-modern2 .gr small{font-style:normal;color:#33434a}
+.cert.t-modern2 .gr .g{color:#0f2f3a;font-weight:800}
+.cert.t-modern2 .gr .m{color:#1e2b33}
+.cert.t-modern2 .note{text-align:left;font-size:calc(14px*var(--k));color:#33434a}
+.cert.t-modern2 .sgs{gap:16px}
+.cert.t-modern2 .sgs div{border-top:2px solid #0f2f3a;font-weight:600}
+.cert.t-modern2 .box{border:1px solid #5d7a80;border-radius:10px;background:#fff}
+.cert.t-modern2 .box h4{color:#0b4a45;font-weight:700}
+.cert.t-modern2 .box .two span{border-top:1px dashed #5d7a80}
 /* --- Academic (formal charter: double frame, corner brackets, seal rings, ledger rows) --- */
 .cert.t-acad{font-family:"EB Garamond","Times New Roman",serif;color:#14213d;font-variant-numeric:lining-nums}
 .cert.t-acad .lh{color:#14213d}
@@ -261,7 +286,7 @@ button:hover{border-color:var(--acc)}
 .cert.t-acad .box{border:1px solid #14213d;outline:1px solid #14213d;outline-offset:3px;margin-left:4px;margin-right:4px;background:#fff}
 .cert.t-acad .box h4{text-align:center;font-variant:small-caps;letter-spacing:2px;color:#14213d;font-weight:700}
 .cert.t-acad .box .two span{border-top:1px solid #14213d}
-.thm{grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:10px}
+.thm{grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:10px}
 .thm button,.thm button:last-child:nth-child(odd){grid-column:auto;flex-direction:column;gap:4px;padding:6px 4px;text-align:center;border-width:1.5px;border-radius:9px}
 .thm .pv{zoom:.72}
 .thm b{font-size:12px;line-height:1.2}
@@ -334,6 +359,7 @@ button:hover{border-color:var(--acc)}
   <button data-t="modern"><span class="pv p2"></span><span><b>العصري</b><small>خط حديث ومحاذاة يسار</small></span></button>
   <button data-t="pro"><span class="pv p3"></span><span><b>الاحترافي</b><small>أبيض وأسود بدون إطار</small></span></button>
   <button data-t="lux"><span class="pv p4"></span><span><b>الرسمي</b><small>رسمي بخطوط بسيطة</small></span></button>
+  <button data-t="modern2"><span class="pv p6"></span><span><b>العصري ٢</b><small>زي العصري بدون الخط الجانبي</small></span></button>
   <button data-t="acad"><span class="pv p5"></span><span><b>الأكاديمي</b><small>سجل رسمي بخطوط هادية</small></span></button>
  </div>
  <div class="bar"><button class="pri" id="print">طباعة / حفظ PDF</button><span class="sp" id="status">المعاينة قابلة للتعديل</span></div>
@@ -543,7 +569,7 @@ tb.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!cur)r
  showTb(cur);chkFit()});
 addEventListener("scroll",()=>{if(cur)showTb(cur)},true);addEventListener("resize",()=>{if(cur)showTb(cur)});
 /* ===== Themes ===== */
-const THK="certTheme",THEMES=["classic","modern","pro","lux","acad"];let TH="classic";
+const THK="certTheme",THEMES=["classic","modern","modern2","pro","lux","acad"];let TH="classic";
 try{let t=localStorage.getItem(THK);if(t==="royal")t="pro";if(THEMES.includes(t))TH=t}catch(e){}
 function certClass(){return"cert t-"+TH}
 function applyTheme(){$("sheet").className=certClass();document.querySelectorAll("#thm button").forEach(b=>{const on=b.dataset.t===TH;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});BASE=null;tb.style.display="none";cur=null;chkFit()}
